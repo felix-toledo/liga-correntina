@@ -1,3 +1,5 @@
+"""Módulo para cargar y consultar partidos de la liga de fútbol local."""
+
 import csv
 import sqlite3
 from pathlib import Path
@@ -34,9 +36,19 @@ def consultar(base, nombre):
 
 
 def goles_por_fecha(base):
+    """Devuelve los goles totales por cada fecha."""
     return consultar(base, "goles_por_fecha")
+
+
+def posiciones(base):
+    """Devuelve la tabla de posiciones con estadísticas de los equipos."""
+    return consultar(base, "posiciones")
 
 
 if __name__ == "__main__":
     for fecha, goles in goles_por_fecha(cargar()):
         print(f"Fecha {fecha}: {goles} goles")
+    print("\nTabla de Posiciones:")
+    for equipo, pj, pg, pe, pp, gf, gc, dif, pts in posiciones(cargar()):
+        print(f"{equipo}: PJ {pj}, PG {pg}, PE {pe}, PP {pp}, GF {gf}, GC {gc}, DIF {dif}, PTS {pts}")
+
