@@ -47,3 +47,8 @@ tests/        pytest
 ## Tests
 
 - pytest. Comandos: `python -m pytest -m "not e2e"` y `python -m pytest -m e2e`.
+
+- ## Mis estándares personalizados
+- Todas las consultas SQL y scripts en Python deben tener comentarios explicativos en español.
+- Los nombres de columnas, variables y tablas deben escribirse en minúsculas usando `snake_case`.
+- Al inicio de cada archivo de código se debe incluir un breve encabezado describiendo qué hace el script.
